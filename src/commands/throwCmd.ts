@@ -25,6 +25,29 @@ export const throwCmd: Command = async(pavelle, interaction) => {
   try {
     const { member, guild } = interaction;
     const count = getCachedCount(pavelle, `${guild.id}-${member.id}`);
+    if member == getTarget(interaction) 
+    {
+        await interaction.editReply({
+        components: [
+          {
+            // eslint-disable-next-line @typescript-eslint/naming-convention -- Discord API convention.
+            accent_color: null,
+            components:   [
+              {
+                content:
+                  // eslint-disable-next-line stylistic/max-len -- long string.
+                  "Oopsie! You shouldn't try to target yourself.",
+                type: 10,
+              },
+            ],
+            spoiler: false,
+            type:    17,
+          },
+        ],
+        flags: [ MessageFlags.IsComponentsV2 ],
+      });
+      return;
+    }
     if (count <= 0) {
       await interaction.editReply({
         components: [
